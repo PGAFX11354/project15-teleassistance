@@ -1,0 +1,178 @@
+{
+  "representation": "silhouette",
+  "input_size": 128,
+  "diff_threshold": 30.0,
+  "split": {
+    "train_frames": 7926,
+    "val_frames": 1357,
+    "test_frames": 2653,
+    "test_sequences": 14,
+    "same_as_rgb_split": false
+  },
+  "epochs_run": 15,
+  "frame_level": {
+    "accuracy": 1.0,
+    "auc": 1.0,
+    "confusion_matrix": [
+      [
+        2286,
+        0
+      ],
+      [
+        0,
+        367
+      ]
+    ],
+    "report": {
+      "adl": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2286.0
+      },
+      "fall": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 367.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2653.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2653.0
+      }
+    }
+  },
+  "sequence_level": {
+    "min_run": 15,
+    "accuracy": 1.0,
+    "table": [
+      {
+        "seq_id": "adl-01-cam0-rgb",
+        "true": "adl",
+        "frames": 150,
+        "mean_prob": 0.0,
+        "longest_run": 0,
+        "predicted": "adl"
+      },
+      {
+        "seq_id": "adl-05-cam0-rgb",
+        "true": "adl",
+        "frames": 180,
+        "mean_prob": 0.0,
+        "longest_run": 0,
+        "predicted": "adl"
+      },
+      {
+        "seq_id": "adl-06-cam0-rgb",
+        "true": "adl",
+        "frames": 230,
+        "mean_prob": 0.0,
+        "longest_run": 0,
+        "predicted": "adl"
+      },
+      {
+        "seq_id": "adl-10-cam0-rgb",
+        "true": "adl",
+        "frames": 300,
+        "mean_prob": 0.0,
+        "longest_run": 0,
+        "predicted": "adl"
+      },
+      {
+        "seq_id": "adl-11-cam0-rgb",
+        "true": "adl",
+        "frames": 300,
+        "mean_prob": 0.0,
+        "longest_run": 0,
+        "predicted": "adl"
+      },
+      {
+        "seq_id": "adl-13-cam0-rgb",
+        "true": "adl",
+        "frames": 265,
+        "mean_prob": 0.0,
+        "longest_run": 0,
+        "predicted": "adl"
+      },
+      {
+        "seq_id": "adl-19-cam0-rgb",
+        "true": "adl",
+        "frames": 250,
+        "mean_prob": 0.0,
+        "longest_run": 0,
+        "predicted": "adl"
+      },
+      {
+        "seq_id": "adl-23-cam0-rgb",
+        "true": "adl",
+        "frames": 220,
+        "mean_prob": 0.0,
+        "longest_run": 0,
+        "predicted": "adl"
+      },
+      {
+        "seq_id": "adl-32-cam0-rgb",
+        "true": "adl",
+        "frames": 200,
+        "mean_prob": 0.0,
+        "longest_run": 0,
+        "predicted": "adl"
+      },
+      {
+        "seq_id": "adl-34-cam0-rgb",
+        "true": "adl",
+        "frames": 191,
+        "mean_prob": 0.0,
+        "longest_run": 0,
+        "predicted": "adl"
+      },
+      {
+        "seq_id": "fall-06-cam0-rgb",
+        "true": "fall",
+        "frames": 100,
+        "mean_prob": 1.0,
+        "longest_run": 100,
+        "predicted": "fall"
+      },
+      {
+        "seq_id": "fall-10-cam0-rgb",
+        "true": "fall",
+        "frames": 130,
+        "mean_prob": 0.998,
+        "longest_run": 130,
+        "predicted": "fall"
+      },
+      {
+        "seq_id": "fall-15-cam0-rgb",
+        "true": "fall",
+        "frames": 71,
+        "mean_prob": 1.0,
+        "longest_run": 71,
+        "predicted": "fall"
+      },
+      {
+        "seq_id": "fall-28-cam0-rgb",
+        "true": "fall",
+        "frames": 66,
+        "mean_prob": 0.997,
+        "longest_run": 66,
+        "predicted": "fall"
+      }
+    ]
+  },
+  "foreground_ratio_median_train": 0.44696044921875,
+  "reference_rgb_test": {
+    "accuracy": 1.0,
+    "auc": 1.0,
+    "note": "résultat enregistré dans train_cnn.ipynb"
+  }
+}
