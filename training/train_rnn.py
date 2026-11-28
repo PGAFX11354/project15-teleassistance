@@ -2,7 +2,10 @@
 
 Step 1 (once):  python -m training.prepare_har
 Step 2:         python -m training.train_rnn
+
+For an explicitly synthetic-only demonstration, pass --allow-synthetic-labels-demo.
 """
+import argparse
 import json
 from pathlib import Path
 
@@ -20,14 +23,26 @@ N_ACT = len(ACTIVITIES)
 NOISE = 0.10   # share of scrambled input activities during training
 
 
-def load_pools():
+def load_pools(allow_synthetic_labels_demo=False):
     """Real classifier outputs, grouped by the real activity."""
     if not PREDICTIONS.exists():
-        print(f"WARNING: {PREDICTIONS} not found. Run  python -m training.prepare_har  first.")
-        print("Continuing with PERFECT activity labels (no real sensor data involved).\n")
+        if not allow_synthetic_labels_demo:
+            raise FileNotFoundError(
+                f"{PREDICTIONS} not found. Run `python -m training.prepare_har` with the real HAR CSV, "
+                "or pass --allow-synthetic-labels-demo to explicitly train a synthetic demonstration model."
+            )
+        print("WARNING: training synthetic demonstration only; no real HAR predictions are used.\n")
         return None
     df = pd.read_csv(PREDICTIONS)
-    return {A[a]: df.loc[df["true"] == a, "predicted"].map(A).to_numpy() for a in ACTIVITIES}
+    required = {"true", "predicted"}
+    if not required.issubset(df.columns):
+        raise ValueError(f"{PREDICTIONS} must contain columns: {', '.join(sorted(required))}")
+    pools = {A[a]: df.loc[df["true"] == a, "predicted"].map(A).dropna().to_numpy(dtype=int)
+             for a in ACTIVITIES}
+    empty = [ACTIVITIES[k] for k, values in pools.items() if values.size == 0]
+    if empty:
+        raise ValueError("HAR prediction file has no usable rows for: " + ", ".join(empty))
+    return pools
 
 
 def build_model():
@@ -44,10 +59,10 @@ def build_model():
     return model
 
 
-def main():
+def main(allow_synthetic_labels_demo=False):
     rng = np.random.default_rng(0)
     tf.random.set_seed(0)
-    pools = load_pools()
+    pools = load_pools(allow_synthetic_labels_demo)
 
     def view(day):   # what the sensors + classifier would report for a true day
         return observe(day, pools, rng) if pools else day
@@ -91,4 +106,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--allow-synthetic-labels-demo", action="store_true",
+                        help="explicitly allow training with generated days and ideal labels")
+    args = parser.parse_args()
+    main(allow_synthetic_labels_demo=args.allow_synthetic_labels_demo)

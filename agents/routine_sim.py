@@ -59,6 +59,7 @@ def awake_at_night(rng):
 SCENARIOS = {
     "Activité normale": normal_day,
     "Chute + Inactivité": inactive_afternoon,
+    "Éveil nocturne": awake_at_night,
 }
 
 

@@ -7,6 +7,7 @@ data/processed/har_predictions.csv and used by train_rnn.py.
 
 Usage (project root):  python -m training.prepare_har
 """
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -34,6 +35,16 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame({"true": y.values, "predicted": pred}).to_csv(OUT, index=False)
     print(f"\nSaved {OUT}")
+
+    # résultats conservés pour le rapport
+    res = Path("results/har_rf_cv.json")
+    res.parent.mkdir(parents=True, exist_ok=True)
+    res.write_text(json.dumps({
+        "n_windows": int(len(df)), "n_subjects": int(df["subject"].nunique()),
+        "cv": "GroupKFold(5) par sujet", "accuracy": float(accuracy_score(y, pred)),
+        "confusion": pd.crosstab(y, pred).to_dict(),
+    }, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"Saved {res}")
 
 
 if __name__ == "__main__":

@@ -47,7 +47,7 @@ class RoutineAgent:
                 if "pools" in info:   # real classifier outputs, used by the demo scenarios
                     self.pools = {int(k): np.array(v) for k, v in info["pools"].items()}
             except Exception as err:   # missing TensorFlow, missing json, ...
-                print(f"[RoutineAgent] model not loaded ({err}); using stub output")
+                print(f"[RoutineAgent] model not loaded ({err}); using heuristic fallback")
                 self.model = None
 
     def _to_day(self, sequence_window):
@@ -59,11 +59,30 @@ class RoutineAgent:
         return np.array([A[x] if isinstance(x, str) else int(x) for x in sequence_window])
 
     def analyze(self, sequence_window):
-        if self.model is None:   # no trained model: same dummy output as before
-            return {"agent": "RoutineAgent", "routine_state": "Unusual Inactivity",
-                    "anomaly_score": 0.84}
-
         day = self._to_day(sequence_window)
+        if self.model is None:
+            # Transparent demo heuristic used only when TensorFlow/model loading
+            # fails. It is deliberately not presented as an RNN prediction.
+            if len(day) != 96:
+                raise ValueError("Une journée doit contenir exactement 96 créneaux de 15 minutes")
+            daytime = day[32:80]  # 08:00–20:00
+            night = day[:24]      # 00:00–06:00
+            lying_ratio = float((daytime == A["LAYING"]).mean())
+            night_activity_ratio = float(np.isin(night, [A["WALKING"], A["STANDING"]]).mean())
+            # Sitting is a normal daily activity. The demo fallback flags
+            # prolonged daytime lying or unusual movement at night instead.
+            lying_signal = lying_ratio / 0.35
+            night_signal = night_activity_ratio / 0.35
+            score = float(np.clip(max(lying_signal, night_signal), 0, 1))
+            if score < 0.5:
+                state = "Normal Routine"
+            elif lying_signal >= night_signal:
+                state = "Unusual Inactivity"
+            else:
+                state = "Unusual Activity"
+            return {"agent": "RoutineAgent", "routine_state": state,
+                    "anomaly_score": round(score, 2), "method": "heuristic_fallback"}
+
         s = day_surprises(self.model, day)
         score = to_score(day_signals(s), self.ref)
 
@@ -77,4 +96,4 @@ class RoutineAgent:
             state = "Unusual Inactivity" if inactive_share >= 0.5 else "Unusual Activity"
 
         return {"agent": "RoutineAgent", "routine_state": state,
-                "anomaly_score": round(score, 2)}
+                "anomaly_score": round(score, 2), "method": "gru_rnn"}

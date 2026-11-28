@@ -1,0 +1,21 @@
+{
+  "n_days_per_type": 200,
+  "seed": 123,
+  "threshold": 0.5,
+  "types": {
+    "journée normale": {
+      "mean_score": 0.23965,
+      "flagged_rate": 0.04
+    },
+    "après-midi inactif": {
+      "mean_score": 0.94045,
+      "flagged_rate": 1.0,
+      "auc_vs_normal": 0.9999625000000001
+    },
+    "éveil nocturne": {
+      "mean_score": 0.81045,
+      "flagged_rate": 0.95,
+      "auc_vs_normal": 0.9886375000000001
+    }
+  }
+}
