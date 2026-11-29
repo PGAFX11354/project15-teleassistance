@@ -1,0 +1,17 @@
+{
+  "provenance": "simulation selon docs/PROTOCOLE_ANNOTATION.md (data/fusion/fusion_cases.csv) — non validé cliniquement",
+  "features": [
+    "fall_prob",
+    "anomaly_score",
+    "immobile_sec"
+  ],
+  "labels": [
+    "NORMAL",
+    "WARNING",
+    "EMERGENCY"
+  ],
+  "n_examples": 2600,
+  "sklearn_version": "1.9.1",
+  "python_version": "3.12.3",
+  "csv": "data/fusion/fusion_cases.csv"
+}
